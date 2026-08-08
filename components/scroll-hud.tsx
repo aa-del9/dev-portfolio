@@ -81,7 +81,9 @@ export function ScrollHud() {
         aria-expanded={open}
         aria-controls="stage-toc"
         onClick={() => setOpen(true)}
-        className="flex flex-col items-center gap-1.5"
+        // min 44px hit area even while the glass is parked and the button
+        // is only the stage label
+        className="flex min-h-11 min-w-11 flex-col items-center justify-center gap-1.5"
       >
         {/* <ChaiGlass
           level={1 - progress}

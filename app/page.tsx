@@ -47,7 +47,7 @@ function Section({
     <section
       id={id}
       data-stage={stage}
-      className="mt-24 border-t border-line pt-10 lg:grid lg:grid-cols-[180px_1fr] lg:gap-12"
+      className="mt-16 border-t border-line pt-8 lg:mt-24 lg:grid lg:grid-cols-[180px_1fr] lg:gap-12 lg:pt-10"
     >
       <h2 className="font-mono text-xs tracking-[0.25em] text-text-dim lg:sticky lg:top-24 lg:self-start">
         {tag}
@@ -69,9 +69,9 @@ export default async function Home() {
         <section
           id="lex"
           data-stage="Lex"
-          className="grid gap-12 pt-32 lg:grid-cols-[1fr_300px] lg:gap-16"
+          className="grid gap-8 pt-16 sm:pt-24 md:grid-cols-[1fr_260px] md:gap-x-12 md:gap-y-0 lg:grid-cols-[1fr_300px] lg:gap-x-16 lg:pt-32"
         >
-          <div>
+          <div className="md:col-start-1 md:row-start-1">
             <p className="font-mono text-xs tracking-[0.25em] text-text-dim">
               01 · Lex
             </p>
@@ -82,22 +82,26 @@ export default async function Home() {
               {heroSection.taglines.map((token, i) => (
                 <span key={token}>
                   {i > 0 && (
-                    <span aria-hidden className="mx-2 text-text-dim/50">
-                      ·
+                    // Real spaces around the dot — they are the line's only
+                    // break opportunities (tokens are nowrap).
+                    <span aria-hidden className="text-text-dim/50">
+                      {" · "}
                     </span>
                   )}
                   <span className="whitespace-nowrap">{token}</span>
                 </span>
               ))}
             </p>
-            <p className="mt-10 max-w-prose font-serif text-lg leading-8 text-text-dim">
-              {heroSection.description}
-            </p>
           </div>
+          {/* Phone: right-anchored between the identity block and the about
+              line. md+: right column, spanning both rows. */}
           <InkPortrait
             alt="Ink portrait of Aadel Asad"
-            className="max-w-[260px] justify-self-start lg:mt-9 lg:max-w-[300px] lg:justify-self-end"
+            className="w-[62%] max-w-[250px] justify-self-end md:col-start-2 md:row-span-2 md:row-start-1 md:mt-9 md:w-full md:max-w-[240px] lg:max-w-[300px]"
           />
+          <p className="max-w-prose font-serif text-lg leading-8 text-text-dim md:col-start-1 md:row-start-2 md:mt-10">
+            {heroSection.description}
+          </p>
         </section>
 
         <Section id="parse" stage="Parse" tag="02 · Parse">
@@ -162,7 +166,7 @@ export default async function Home() {
                 >
                   {entry.date}
                 </time>
-                <p className="mt-1.5 max-w-prose font-serif text-[17px] leading-7 text-text">
+                <p className="mt-1.5 max-w-prose font-serif text-base leading-7 text-text sm:text-[17px]">
                   {entry.text}
                 </p>
               </li>
@@ -176,7 +180,7 @@ export default async function Home() {
         </Section>
 
         <Section id="link" stage="Link" tag="05 · Link">
-          <ul className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm">
+          <ul className="flex flex-wrap gap-x-8 gap-y-4 font-mono text-base sm:text-sm">
             {links.map((link) => (
               <li key={link.label}>
                 <TextUnderline
@@ -193,7 +197,7 @@ export default async function Home() {
           </ul>
         </Section>
 
-        <footer className="mt-24 border-t border-line pt-6">
+        <footer className="mt-16 border-t border-line pt-6 lg:mt-24">
           <p className="font-mono text-xs text-text-dim">Aadel Asad · 2026</p>
         </footer>
       </main>
