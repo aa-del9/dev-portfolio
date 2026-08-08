@@ -2,23 +2,8 @@ import { InkPortrait } from "@/components/ink-portrait"
 import { ScrollHud } from "@/components/scroll-hud"
 import { DecryptText } from "@/components/ui/decrypt-text"
 import { TextUnderline } from "@/components/ui/text-underline"
-
-const roleTokens = [
-  "Frontend Engineer",
-  "Vyro (Chatly)",
-  "Oryns Solutions — Lead",
-  "Islamabad PK",
-]
-
-const stack = [
-  {
-    branch: "├─",
-    key: "frontend",
-    items: "Next.js · React · TypeScript · Tailwind · shadcn",
-  },
-  { branch: "├─", key: "tools", items: "Zed · Claude Code · git worktrees" },
-  { branch: "└─", key: "infra", items: "CI/CD · Docker · Vercel" },
-]
+import { typedObjectEntries } from "@/lib/object"
+import { getRemoteConfigState } from "@/lib/remote-config"
 
 const projects = [
   {
@@ -47,29 +32,6 @@ const projects = [
   },
 ]
 
-// Seed dates = the day each entry was logged, not invented event dates.
-const logEntries = [
-  {
-    date: "2026-08-08",
-    text: "Dropped Conductor.build. Token overhead wasn't worth the Mac-only lock-in — building my own orchestration setup with Claude Code instead.",
-  },
-  {
-    date: "2026-08-08",
-    text: "Shadcn and Tailwind are the default now, not a preference. Saves an argument with every handoff.",
-  },
-  {
-    date: "2026-08-08",
-    text: "Model router shipped for Chatly — routes by request type instead of hardcoding a single model.",
-  },
-]
-
-const links = [
-  { label: "email", href: "mailto:aadel.sheikh34@gmail.com" },
-  { label: "github", href: "https://github.com/aa-del9" },
-  { label: "linkedin", href: "https://linkedin.com/in/aadel-asad" },
-  { label: "resume", href: "/Aadel_resume.pdf" },
-]
-
 function Section({
   id,
   stage,
@@ -95,7 +57,10 @@ function Section({
   )
 }
 
-export default function Home() {
+export default async function Home() {
+  const { client } = await getRemoteConfigState()
+  const { heroSection, stack, log, links } = client
+
   return (
     <>
       <ScrollHud />
@@ -111,10 +76,10 @@ export default function Home() {
               01 · Lex
             </p>
             <h1 className="mt-6 font-mono text-5xl font-medium tracking-tight text-text sm:text-6xl">
-              <DecryptText text="Aadel Asad" stagger={70} seed={3} />
+              <DecryptText text={heroSection.title} stagger={70} seed={3} />
             </h1>
             <p className="mt-6 font-mono text-sm leading-7 text-text-dim">
-              {roleTokens.map((token, i) => (
+              {heroSection.taglines.map((token, i) => (
                 <span key={token}>
                   {i > 0 && (
                     <span aria-hidden className="mx-2 text-text-dim/50">
@@ -126,11 +91,7 @@ export default function Home() {
               ))}
             </p>
             <p className="mt-10 max-w-prose font-serif text-lg leading-8 text-text-dim">
-              Frontend engineer at Vyro, and I lead frontend at Oryns
-              Solutions on the side. Drink a lot of tea. When something
-              breaks, the first thing out of me is usually &ldquo;why&rdquo; —
-              everything after that is just following it down. Based in
-              Islamabad.
+              {heroSection.description}
             </p>
           </div>
           <InkPortrait
@@ -142,13 +103,13 @@ export default function Home() {
         <Section id="parse" stage="Parse" tag="02 · Parse">
           <ul className="space-y-2 font-mono text-sm leading-7">
             <li className="text-text">stack</li>
-            {stack.map((row) => (
-              <li key={row.key} className="flex gap-3">
+            {typedObjectEntries(stack).map(([key, items], i, entries) => (
+              <li key={key} className="flex gap-3">
                 <span aria-hidden className="text-text-dim/60 select-none">
-                  {row.branch}
+                  {i === entries.length - 1 ? "└─" : "├─"}
                 </span>
-                <span className="w-20 shrink-0 text-text">{row.key}</span>
-                <span className="text-text-dim">{row.items}</span>
+                <span className="w-20 shrink-0 text-text">{key}</span>
+                <span className="text-text-dim">{items.join(" · ")}</span>
               </li>
             ))}
           </ul>
@@ -193,7 +154,7 @@ export default function Home() {
 
         <Section id="log" stage="Log" tag="04 · Log">
           <ol className="space-y-8">
-            {logEntries.map((entry) => (
+            {log.map((entry) => (
               <li key={entry.text}>
                 <time
                   dateTime={entry.date}
