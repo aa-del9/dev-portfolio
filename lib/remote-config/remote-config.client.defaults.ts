@@ -18,6 +18,32 @@ export const REMOTE_CONFIG_CLIENT_DEFAULT_STATE: RemoteConfigClientState = {
     tools: ["Zed", "Claude Code", "git worktrees"],
     infra: ["CI/CD", "Docker", "Vercel"],
   },
+  projects: [
+    {
+      name: "Model router",
+      link: "https://github.com/aa-del9",
+      org: "Vyro / Chatly",
+      techs: ["Next.js", "TypeScript"],
+      description:
+        "model-agnostic router, picks the right AI model per request instead of hardcoding one",
+    },
+    {
+      name: "Silent speech",
+      link: "",
+      org: "",
+      techs: ["Kotlin", "ML", "Android"],
+      description:
+        "reads sign language from a live camera feed, frame by frame, turns it into text",
+    },
+    {
+      name: "RAG file explorer",
+      link: "",
+      org: "",
+      techs: ["Python", "RAG"],
+      description:
+        "searches by document content, tags, and summaries, not just filename",
+    },
+  ],
   // Seed dates = the day each entry was logged, not invented event dates.
   log: [
     {

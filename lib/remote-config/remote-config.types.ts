@@ -16,9 +16,18 @@ export interface LinkConfig {
   href: string
 }
 
+export interface ProjectConfig {
+  name: string
+  link: string
+  org: string
+  techs: string[]
+  description: string
+}
+
 export interface RemoteConfigClientState {
   heroSection: HeroSectionConfig
   stack: StackConfig
+  projects: ProjectConfig[]
   log: LogEntryConfig[]
   links: LinkConfig[]
 }

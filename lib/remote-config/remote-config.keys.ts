@@ -9,6 +9,7 @@ export const REMOTE_CONFIG_KEY_MAP: Record<
 > = {
   heroSection: "hero_section",
   stack: "stack",
+  projects: "projects",
   log: "log",
   links: "links",
   isAppDown: "is_app_down",

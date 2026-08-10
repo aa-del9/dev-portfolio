@@ -5,33 +5,6 @@ import { TextUnderline } from "@/components/ui/text-underline"
 import { typedObjectEntries } from "@/lib/object"
 import { getRemoteConfigState } from "@/lib/remote-config"
 
-const projects = [
-  {
-    name: "Model router",
-    status: "shipped",
-    org: "Vyro / Chatly",
-    tags: "Next.js · TypeScript",
-    description:
-      "model-agnostic router, picks the right AI model per request instead of hardcoding one",
-  },
-  {
-    name: "Silent speech",
-    status: "personal",
-    org: null,
-    tags: "Kotlin · ML · Android",
-    description:
-      "reads sign language from a live camera feed, frame by frame, turns it into text",
-  },
-  {
-    name: "RAG file explorer",
-    status: "personal",
-    org: null,
-    tags: "Python · RAG",
-    description:
-      "searches by document content, tags, and summaries, not just filename",
-  },
-]
-
 function Section({
   id,
   stage,
@@ -59,7 +32,7 @@ function Section({
 
 export default async function Home() {
   const { client } = await getRemoteConfigState()
-  const { heroSection, stack, log, links } = client
+  const { heroSection, stack, projects, log, links } = client
 
   return (
     <>
@@ -128,17 +101,19 @@ export default async function Home() {
               >
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <h3 className="font-mono text-base text-text">
-                    {project.name}
+                    {project.link ? (
+                      <TextUnderline
+                        href={project.link}
+                        {...(project.link.startsWith("http")
+                          ? { target: "_blank", rel: "noreferrer" }
+                          : {})}
+                      >
+                        {project.name}
+                      </TextUnderline>
+                    ) : (
+                      project.name
+                    )}
                   </h3>
-                  <span
-                    className={`font-mono text-xs ${
-                      project.status === "shipped"
-                        ? "text-chai"
-                        : "text-text-dim"
-                    }`}
-                  >
-                    {project.status}
-                  </span>
                   {project.org && (
                     <span className="font-mono text-xs text-text-dim">
                       {project.org}
@@ -149,7 +124,7 @@ export default async function Home() {
                   {project.description}
                 </p>
                 <p className="mt-3 font-mono text-xs text-text-dim/70">
-                  {project.tags}
+                  {project.techs.join(" · ")}
                 </p>
               </article>
             ))}
